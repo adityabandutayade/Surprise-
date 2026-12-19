@@ -1,0 +1,9 @@
+Place your renamed photos inside this folder (`assets/photos/`):
+
+- vedanti_main.jpg         <- rename 1000046449_3.jpg (Opening + Final screen)
+- vedanti_traditional.jpg  <- rename 1000046454_3.jpg (Surprise 2)
+- our_photo.jpg            <- rename 1000046439_3.jpg (Surprise 3)
+- vedanti_black_tshirt.jpg <- your black T-shirt photo (or rename 1000046448_3.jpg as a temporary stand-in)
+
+Extra photo from your latest batch:
+- 1000046452_3.jpg (not wired to a frame in index.html yet)

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, Vedanti! ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+  <div id="floating-hearts" aria-hidden="true"></div>
+
+  <!-- Top Audio Control Bar -->
+  <header class="top-bar" id="top-bar">
+    <div class="brand-badge">For Vedanti ❤️</div>
+    <div class="audio-controls">
+      <button id="music-toggle-btn" class="icon-btn" type="button" aria-label="Play or pause music">
+        <span id="music-icon">🎵</span>
+        <span id="music-label">Play Music</span>
+      </button>
+      <button id="mute-btn" class="icon-btn icon-only" type="button" aria-label="Mute or unmute audio" title="Mute / Unmute">
+        <span id="mute-icon">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Surprise Container -->
+  <main class="app-container">
+    <!-- SCREEN 0: Opening Welcome -->
+    <section class="screen active" id="screen-0" data-step="0">
+      <div class="card hero-card">
+        <div class="pill-tag">✨ A Special Surprise ✨</div>
+        <div class="photo-frame hero-frame">
+          <img src="assets/photos/vedanti_main.jpg" alt="Vedanti" class="surprise-photo" onerror="handleImageFallback(this, 'vedanti_main.jpg')" />
+          <div class="photo-fallback hidden">
+            <span>📸</span>
+            <p>Add photo:<br><strong>assets/photos/vedanti_main.jpg</strong></p>
+          </div>
+        </div>
+        <h1 class="main-title">Happy Birthday, Vedanti! ❤️</h1>
+        <p class="subtitle">
+          Some special people deserve something truly special... so here is a little birthday surprise made just for you!
+        </p>
+        <button id="start-btn" class="btn btn-primary pulse-btn" type="button">
+          Let's Start the Surprise ❤️
+        </button>
+        <p class="tiny-hint">🎵 Soft music-box birthday melody starts automatically when you tap</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 1: Surprise 1 - Special Friendship Memories (Black T-Shirt) -->
+    <section class="screen" id="screen-1" data-step="1">
+      <div class="progress-wrap">
+        <span class="progress-text">Surprise 1 of 4</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 25%"></div></div>
+      </div>
+      <div class="card">
+        <h2 class="section-heading">Special Friendship Memories ✨</h2>
+        <div class="photo-frame tilt-left">
+          <img src="assets/photos/vedanti_black_tshirt.jpg" alt="Vedanti in Black T-shirt" class="surprise-photo" onerror="handleImageFallback(this, 'vedanti_black_tshirt.jpg')" />
+          <div class="photo-fallback hidden">
+            <span>📸</span>
+            <p>Add photo:<br><strong>assets/photos/vedanti_black_tshirt.jpg</strong></p>
+          </div>
+        </div>
+        <p class="message-text">
+          "True friendship isn't about talking every single day—it's about understanding each other effortlessly, no matter how much time passes. Our friendship is truly one of a kind. ❤️"
+        </p>
+        <div class="nav-row">
+          <button class="btn btn-secondary nav-btn" type="button" data-goto="0">← Back</button>
+          <button class="btn btn-primary nav-btn" type="button" data-goto="2">Next Surprise →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Surprise 2 - Traditional Look -->
+    <section class="screen" id="screen-2" data-step="2">
+      <div class="progress-wrap">
+        <span class="progress-text">Surprise 2 of 4</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 50%"></div></div>
+      </div>
+      <div class="card royal-card">
+        <div class="pill-tag gold-pill">👑 Pure Grace &amp; Elegance</div>
+        <div class="photo-frame gold-frame">
+          <img src="assets/photos/vedanti_traditional.jpg" alt="Vedanti in Traditional Attire" class="surprise-photo" onerror="handleImageFallback(this, 'vedanti_traditional.jpg')" />
+          <div class="photo-fallback hidden">
+            <span>📸</span>
+            <p>Add photo:<br><strong>assets/photos/vedanti_traditional.jpg</strong></p>
+          </div>
+        </div>
+        <h2 class="quote-heading">
+          "Traditional grace, effortless charm, and a smile that lights up the room! ❤️"
+        </h2>
+        <p class="message-text soft">
+          You look absolutely stunning in traditional attire. Your warmth, genuine smile, and calm personality leave a lasting impression on everyone around you. Never stop shining!
+        </p>
+        <div class="nav-row">
+          <button class="btn btn-secondary nav-btn" type="button" data-goto="1">← Back</button>
+          <button class="btn btn-primary nav-btn" type="button" data-goto="3">Next Surprise →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Surprise 3 - Our First Meeting Memory -->
+    <section class="screen" id="screen-3" data-step="3">
+      <div class="progress-wrap">
+        <span class="progress-text">Surprise 3 of 4</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+      </div>
+      <div class="card">
+        <h2 class="section-heading">Do you remember when we met for the first time? ❤️</h2>
+        <p class="subtitle small-gap">
+          "Some memories stay fresh in our hearts no matter how many years go by..."
+        </p>
+        <div class="photo-frame tilt-right">
+          <img src="assets/photos/our_photo.jpg" alt="Our Photo Together" class="surprise-photo" onerror="handleImageFallback(this, 'our_photo.jpg')" />
+          <div class="photo-fallback hidden">
+            <span>📸</span>
+            <p>Add photo:<br><strong>assets/photos/our_photo.jpg</strong></p>
+          </div>
+        </div>
+        <form id="memory-form" class="memory-form">
+          <label for="mem-when">When did we meet for the first time?</label>
+          <input id="mem-when" type="text" placeholder="e.g., Date / month..." />
+
+          <label for="mem-where">Where did we first meet?</label>
+          <input id="mem-where" type="text" placeholder="e.g., Place..." />
+
+          <label for="mem-note">What do you remember most about that day?</label>
+          <textarea id="mem-note" rows="3" placeholder="Write your favorite memory from that moment here..."></textarea>
+
+          <button type="submit" class="btn btn-primary full-width">Save Memory 💌</button>
+        </form>
+        <div id="memory-saved-msg" class="reaction-box hidden" aria-live="polite"></div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary nav-btn" type="button" data-goto="2">← Back</button>
+          <button class="btn btn-primary nav-btn" type="button" data-goto="4">Final Surprise →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: Surprise 4 - Suspenseful Final Prompt -->
+    <section class="screen" id="screen-4" data-step="4">
+      <div class="progress-wrap">
+        <span class="progress-text">Surprise 4 of 4</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
+      </div>
+      <div class="card suspense-card">
+        <div class="big-emoji">🎁</div>
+        <h2 class="section-heading">Are you ready for the best last surprise? 😍</h2>
+        <p class="subtitle">
+          Pick one option below... choose wisely! 😉
+        </p>
+        <div class="btn-group-col">
+          <button id="yes-final-btn" class="btn btn-primary pulse-btn" type="button">YES! Show me ❤️</button>
+          <button id="no-final-btn" class="btn btn-outline" type="button">NO, not yet 🙈</button>
+        </div>
+        <div id="no-msg-box" class="reaction-box playful hidden" aria-live="polite"></div>
+        <div class="nav-row">
+          <button class="btn btn-secondary nav-btn" type="button" data-goto="3">← Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: Final Birthday Celebration + Belated Sorry + Feedback -->
+    <section class="screen" id="screen-5" data-step="5">
+      <div class="card final-card">
+        <div class="pill-tag gold-pill">🎉 Happy Birthday, Vedanti! 🎂</div>
+        <div class="cake-area">
+          <div id="cake-emoji" class="cake-emoji" title="Tap to blow out the candle!">🎂</div>
+          <p id="cake-hint" class="tiny-hint">Tap the cake to blow out the candle and make a wish! ✨</p>
+        </div>
+        <div class="photo-frame final-frame">
+          <img src="assets/photos/vedanti_main.jpg" alt="Vedanti Birthday" class="surprise-photo" onerror="handleImageFallback(this, 'vedanti_main.jpg')" />
+          <div class="photo-fallback hidden">
+            <span>📸</span>
+            <p>Add photo:<br><strong>assets/photos/vedanti_main.jpg</strong></p>
+          </div>
+        </div>
+        <div class="final-message">
+          <p>
+            Vedanti, may your life always be filled with happiness, love, success, and peace. May the smile on your face never fade, may every wish of yours come true, and may every year bring you unforgettable moments.
+          </p>
+          <p>
+            Keep smiling, stay joyful, and keep achieving amazing things in life.
+          </p>
+          <p class="final-highlight">Once again, Happy Birthday! ❤️🎂</p>
+        </div>
+
+        <!-- Belated Birthday Sorry Note -->
+        <div class="sorry-box">
+          <p class="sorry-title">🙏 A Little Sorry, Vedanti...</p>
+          <p class="sorry-text">
+            I am really sorry for wishing you late! Even though it's belated, these wishes come straight from the heart. ❤️
+          </p>
+        </div>
+
+        <!-- Feedback Section -->
+        <div class="feedback-box">
+          <h3 class="feedback-heading">How did you like the surprise? Please submit your feedback! 💌</h3>
+          <form id="feedback-form" class="memory-form">
+            <div class="rating-row" role="group" aria-label="Surprise rating">
+              <button type="button" class="btn btn-option rating-btn" data-rating="Loved it! 😍">Loved it! 😍</button>
+              <button type="button" class="btn btn-option rating-btn" data-rating="So Sweet! ❤️">So Sweet! ❤️</button>
+              <button type="button" class="btn btn-option rating-btn" data-rating="Amazing! ✨">Amazing! ✨</button>
+            </div>
+            <label for="feedback-text">Write your feedback here:</label>
+            <textarea id="feedback-text" rows="3" placeholder="Tell me how you felt about this birthday surprise..." required></textarea>
+            <button type="submit" class="btn btn-primary full-width">Submit Feedback 💌</button>
+          </form>
+          <div id="feedback-saved-msg" class="reaction-box hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="btn-group-row">
+          <button id="replay-celebration-btn" class="btn btn-primary" type="button">🎆 Celebrate Again</button>
+          <button id="play-hbd-btn" class="btn btn-secondary" type="button">🎶 Replay Birthday Song</button>
+        </div>
+        <div class="nav-row center-row">
+          <button class="btn btn-outline nav-btn" type="button" data-goto="0">↺ Start Over</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Optional Custom Audio Files (replace with your own MP3s in assets/music/) -->
+  <audio id="bg-music" src="assets/music/birthday_music.mp3" loop preload="none"></audio>
+  <audio id="voice-greeting" src="assets/music/birthday_voice.mp3" preload="none"></audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
